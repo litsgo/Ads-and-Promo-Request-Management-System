@@ -1,0 +1,147 @@
+rules_version = '2';
+
+// BUGEMCO Freebies Request System — who can read/write what.
+// Keep the two email lists below in sync with public/config.js.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function isSuperAdmin() {
+      return signedIn() && myEmail() in ['multimediabugemco@gmail.com'];
+    }
+    function isStaff() {
+      return isSuperAdmin()
+        || (signedIn() && myEmail() in ['msmanaran.bugemco@gmail.com'])
+        || (signedIn()
+            && exists(/databases/$(database)/documents/settings/roles)
+            && myEmail() in get(/databases/$(database)/documents/settings/roles).data.staff);
+    }
+
+    // True when the Ads & Promo team deleted this person's account.
+    function isRemoved() {
+      return exists(/databases/$(database)/documents/removedUsers/$(myEmail()));
+    }
+
+    // Extra monitor accounts — only the Super Admin can change them.
+    match /settings/roles {
+      allow read: if signedIn();
+      allow write: if isSuperAdmin();
+    }
+
+    // Branch list for the request form.
+    match /settings/branches {
+      allow read: if signedIn();
+      allow write: if isStaff();
+    }
+
+    // Options of the "Type" drop-down for marketing materials.
+    match /settings/materialTypes {
+      allow read: if signedIn();
+      allow write: if isStaff()
+        && request.resource.data.list is list
+        && request.resource.data.list.size() <= 100;
+    }
+
+    // Promo programs: name, dates, and which freebies can be requested.
+    match /promos/{promoId} {
+      allow read: if signedIn();
+      allow write: if isStaff();
+    }
+
+    // The shared freebie list, one stock count per freebie.
+    match /freebies/{freebieId} {
+      allow read: if signedIn();
+      allow write: if isStaff();
+
+      // A requester submitting a request deducts its freebies from stock in
+      // the same step. They may ONLY lower the stock, by exactly the quantity
+      // in a brand-new request of their own, and change nothing else.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'lastRequestId'])
+        && isNewOwnRequest(request.resource.data.lastRequestId)
+        && deductsExactly(getAfter(/databases/$(database)/documents/requests/$(request.resource.data.lastRequestId)).data, freebieId);
+    }
+
+    function isNewOwnRequest(reqId) {
+      let path = /databases/$(database)/documents/requests/$(reqId);
+      return reqId is string
+        && !exists(path)          // the request did not exist before this write…
+        && existsAfter(path)      // …and is created in the same write
+        && getAfter(path).data.requesterEmail == myEmail()
+        && getAfter(path).data.status == 'Pending';
+    }
+    function deductsExactly(req, freebieId) {
+      return freebieId in req.qtyById
+        && request.resource.data.stock is int
+        && request.resource.data.stock >= 0
+        && request.resource.data.stock == resource.data.stock - req.qtyById[freebieId];
+    }
+
+    // User profiles (name + branch), one per Google account, keyed by email.
+    // Each person can create and edit only their own; staff can read all.
+    match /users/{email} {
+      allow read: if signedIn() && (email == myEmail() || isStaff());
+      allow create, update: if signedIn()
+        && email == myEmail()
+        && !isRemoved()
+        && request.resource.data.email == myEmail()
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.branch is string && request.resource.data.branch.size() > 0;
+      // Super Admin and monitors can delete a requester's account.
+      allow delete: if isStaff();
+    }
+
+    // Deleted requester accounts: blocked from profiles and new requests.
+    // The person can read their own entry, so the app can tell them.
+    match /removedUsers/{email} {
+      allow read: if isStaff() || (signedIn() && email == myEmail());
+      allow create, update: if isStaff()
+        && !(email in ['multimediabugemco@gmail.com', 'msmanaran.bugemco@gmail.com'])
+        && request.resource.data.email == email;
+      allow delete: if isStaff();
+    }
+
+    // Activity log. Staff can read it. Each entry is written by the person who
+    // did the action, stamped with the server time, and can never be edited or
+    // deleted, not even by staff. Requesters can only log their own submissions.
+    match /logs/{logId} {
+      allow read: if isStaff();
+      allow create: if signedIn()
+        && request.resource.data.by == myEmail()
+        && request.resource.data.at == request.time
+        && (isStaff() || (request.resource.data.action == 'Submitted'
+                          && request.resource.data.type == 'request'));
+      allow update, delete: if false;
+    }
+
+    // Freebie requests.
+    match /requests/{requestId} {
+      // Requesters see only their own; staff see all.
+      allow read: if isStaff()
+        || (signedIn() && resource.data.requesterEmail == myEmail());
+
+      // Anyone signed in can submit a request in their own name,
+      // and it must start as Pending / not acknowledged.
+      allow create: if signedIn()
+        && !isRemoved()
+        && request.resource.data.requesterEmail == myEmail()
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.acknowledged == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.qtyById is map
+        // A branch saved in the requester's profile is locked in.
+        && (!exists(/databases/$(database)/documents/users/$(myEmail()))
+            || request.resource.data.branch == get(/databases/$(database)/documents/users/$(myEmail())).data.branch);
+
+      // Acknowledging, approving, declining, releasing: staff only.
+      allow update, delete: if isStaff();
+    }
+  }
+}

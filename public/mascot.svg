@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Bigay, the BUGEMCO Freebies mascot</title>
+  <!-- badge -->
+  <circle cx="100" cy="100" r="94" fill="#ffffff" stroke="#006633" stroke-width="8"/>
+  <circle cx="100" cy="100" r="84" fill="#fff9d6"/>
+  <!-- sparkles -->
+  <path d="M38 62 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4z" fill="#ffd800" stroke="#e0bd00" stroke-width="1.5"/>
+  <path d="M160 48 l3 -7 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3z" fill="#ffd800" stroke="#e0bd00" stroke-width="1.5"/>
+  <circle cx="150" cy="80" r="3.5" fill="#006633"/>
+  <!-- shadow -->
+  <ellipse cx="100" cy="172" rx="48" ry="7" fill="#004d26" opacity=".18"/>
+  <!-- left arm (waving) -->
+  <path d="M54 124 Q36 116 32 94" fill="none" stroke="#006633" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="31" cy="90" r="8.5" fill="#ffffff" stroke="#006633" stroke-width="4"/>
+  <!-- right arm (holding star) -->
+  <path d="M146 126 Q164 124 170 110" fill="none" stroke="#006633" stroke-width="10" stroke-linecap="round"/>
+  <path d="M171 88 l5.5 11 l12 1.8 l-8.8 8.4 l2.1 12 l-10.8 -5.7 l-10.8 5.7 l2.1 -12 l-8.8 -8.4 l12 -1.8z" fill="#ffd800" stroke="#006633" stroke-width="3" stroke-linejoin="round"/>
+  <!-- feet -->
+  <rect x="70" y="160" width="20" height="10" rx="5" fill="#004d26"/>
+  <rect x="110" y="160" width="20" height="10" rx="5" fill="#004d26"/>
+  <!-- box body -->
+  <rect x="52" y="90" width="96" height="74" rx="12" fill="#006633"/>
+  <rect x="92" y="90" width="16" height="74" fill="#ffd800"/>
+  <!-- lid -->
+  <rect x="44" y="72" width="112" height="24" rx="8" fill="#0a7f45"/>
+  <rect x="44" y="90" width="112" height="6" fill="#005229" opacity=".5"/>
+  <rect x="91" y="72" width="18" height="24" fill="#ffd800"/>
+  <!-- bow -->
+  <path d="M100 72 C84 46 62 56 72 70 C78 78 92 74 100 72z" fill="#ffd800" stroke="#d9b600" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 72 C116 46 138 56 128 70 C122 78 108 74 100 72z" fill="#ffd800" stroke="#d9b600" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="100" cy="71" r="7" fill="#ffd800" stroke="#d9b600" stroke-width="3"/>
+  <!-- eyes -->
+  <ellipse cx="74" cy="118" rx="10" ry="11" fill="#ffffff"/>
+  <ellipse cx="126" cy="118" rx="10" ry="11" fill="#ffffff"/>
+  <circle cx="76" cy="120" r="5.5" fill="#1b1b1b"/>
+  <circle cx="128" cy="120" r="5.5" fill="#1b1b1b"/>
+  <circle cx="78" cy="117" r="2" fill="#ffffff"/>
+  <circle cx="130" cy="117" r="2" fill="#ffffff"/>
+  <!-- cheeks -->
+  <ellipse cx="64" cy="138" rx="6.5" ry="4" fill="#ff9f9f" opacity=".75"/>
+  <ellipse cx="136" cy="138" rx="6.5" ry="4" fill="#ff9f9f" opacity=".75"/>
+  <!-- smile -->
+  <path d="M84 136 Q100 158 116 136 Z" fill="#3a1010" stroke="#3a1010" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M92 146 Q100 141 108 146 Q100 153 92 146z" fill="#ff7b7b"/>
+</svg>
