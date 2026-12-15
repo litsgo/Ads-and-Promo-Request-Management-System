@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BUGEMCO Freebies Request System</title>
+  <meta name="description" content="Request promo freebies for your BUGEMCO branch.">
+  <meta name="theme-color" content="#006633">
+  <link rel="icon" type="image/svg+xml" href="mascot.svg">
+  <link rel="apple-touch-icon" href="mascot.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Decorative moving background (outside #app so redraws never restart it) -->
+  <div class="bg-anim" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <symbol id="bg-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="currentColor" opacity=".9"/><rect x="2" y="6" width="20" height="4.5" rx="1.5" fill="currentColor"/><rect x="10.6" y="6" width="2.8" height="15" fill="#fff" opacity=".7"/><path d="M12 6c-1.5-3.5-5.5-3.6-5.5-1.2C6.5 6.3 9.6 6 12 6zm0 0c1.5-3.5 5.5-3.6 5.5-1.2C17.5 6.3 14.4 6 12 6z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+        <symbol id="bg-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></symbol>
+        <symbol id="bg-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+        <symbol id="bg-spark" viewBox="0 0 24 24"><path d="M12 1c1 6.2 4.8 10 11 11-6.2 1-10 4.8-11 11-1-6.2-4.8-10-11-11 6.2-1 10-4.8 11-11z" fill="currentColor"/></symbol>
+      </defs>
+    </svg>
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <svg class="fl fl-g" style="--x:4%;--s:30px;--d:34s;--w:-3s;--r:30deg"><use href="#bg-gift"/></svg>
+    <svg class="fl fl-y" style="--x:12%;--s:18px;--d:26s;--w:-14s;--r:200deg"><use href="#bg-star"/></svg>
+    <svg class="fl fl-g" style="--x:21%;--s:22px;--d:30s;--w:-22s;--r:90deg"><use href="#bg-ring"/></svg>
+    <svg class="fl fl-y" style="--x:29%;--s:16px;--d:24s;--w:-6s;--r:160deg"><use href="#bg-spark"/></svg>
+    <svg class="fl fl-y" style="--x:38%;--s:22px;--d:40s;--w:-27s;--r:-40deg"><use href="#bg-gift"/></svg>
+    <svg class="fl fl-g" style="--x:47%;--s:14px;--d:28s;--w:-9s;--r:220deg"><use href="#bg-star"/></svg>
+    <svg class="fl fl-y" style="--x:55%;--s:30px;--d:36s;--w:-31s;--r:120deg"><use href="#bg-ring"/></svg>
+    <svg class="fl fl-g" style="--x:63%;--s:20px;--d:27s;--w:-17s;--r:-150deg"><use href="#bg-spark"/></svg>
+    <svg class="fl fl-g" style="--x:71%;--s:26px;--d:33s;--w:-12s;--r:50deg"><use href="#bg-gift"/></svg>
+    <svg class="fl fl-y" style="--x:79%;--s:22px;--d:31s;--w:-25s;--r:180deg"><use href="#bg-star"/></svg>
+    <svg class="fl fl-g" style="--x:87%;--s:16px;--d:25s;--w:-4s;--r:100deg"><use href="#bg-ring"/></svg>
+    <svg class="fl fl-y" style="--x:94%;--s:24px;--d:35s;--w:-20s;--r:140deg"><use href="#bg-spark"/></svg>
+  </div>
+  <div id="app">
+    <div class="boot"><img src="mascot.svg" alt=""><p>Loading…</p></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="loading" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loading-title" aria-describedby="loading-text" tabindex="-1">
+      <div class="modal-mascot">
+        <span class="modal-ring" aria-hidden="true"></span>
+        <img src="mascot.svg" alt="">
+        <span class="modal-check" aria-hidden="true">✓</span>
+      </div>
+      <h2 id="loading-title" class="modal-title" aria-live="polite">Submitting your request…</h2>
+      <p id="loading-text" class="modal-text">Please wait while we reserve your freebies.</p>
+      <div class="modal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div id="dialog" class="modal-backdrop" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
